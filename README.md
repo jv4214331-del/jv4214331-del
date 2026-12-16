@@ -62,9 +62,9 @@ Escribo sobre Python, IoT y herramientas en la nube. Me interesa colaborar en pr
 ## Writing · Últimos artículos en DEV
 
 <!-- posts:start -->
-- [Free Cloud Credits & Official Hands-On Credentials for Students](https://dev.to/cristia_montoyavillegas_/free-cloud-credits-official-hands-on-credentials-for-students-5fg8)
-- [How I Earned My Microsoft Entra Identity & Access Credential (and Free Cloud Labs for Students)](https://dev.to/cristia_montoyavillegas_/how-i-earned-my-microsoft-entra-identity-access-credential-and-free-cloud-labs-for-students-1kg4)
-- [FocusFlow AI: Privacy-First Real-Time Human-Sensing & Adaptive Focus Companion Powered by Presage SmartSpectra](https://dev.to/cristia_montoyavillegas_/focusflow-ai-privacy-first-real-time-human-sensing-adaptive-focus-companion-powered-by-presage-1207)
+- [Free Cloud Credits &amp; Official Hands-On Credentials for Students](https://dev.to/cristia_montoyavillegas_/free-cloud-credits-official-hands-on-credentials-for-students-5fg8)
+- [How I Earned My Microsoft Entra Identity &amp; Access Credential (and Free Cloud Labs for Students)](https://dev.to/cristia_montoyavillegas_/how-i-earned-my-microsoft-entra-identity-access-credential-and-free-cloud-labs-for-students-1kg4)
+- [FocusFlow AI: Privacy-First Real-Time Human-Sensing &amp; Adaptive Focus Companion Powered by Presage SmartSpectra](https://dev.to/cristia_montoyavillegas_/focusflow-ai-privacy-first-real-time-human-sensing-adaptive-focus-companion-powered-by-presage-1207)
 - [Eliminating Event Loop Contention in Python Async APIs Using Bounded Process Pools](https://dev.to/cristia_montoyavillegas_/eliminating-event-loop-contention-in-python-async-apis-using-bounded-process-pools-3n8c)
 - [Designing Automated Rule Engines in Python for Real-Time IoT Control](https://dev.to/cristia_montoyavillegas_/designing-automated-rule-engines-in-python-for-real-time-iot-control-3jc6)
 <!-- posts:end -->
@@ -88,10 +88,15 @@ Source bytes by file extension · Two featured projects, not a skill rating.
 ## GitHub · Actividad
 
 <!-- stats:start -->
-[2 featured repositories](https://github.com/jv4214331-del?tab=repositories) · [Contribution calendar](https://github.com/jv4214331-del#year-list-container)
+Public repos | Contributions | Active days | Current streak | Best streak
+:---:|:---:|:---:|:---:|:---:
+**3** | **13** | **4** | **1 d** | **2 d**
+
+GitHub calendar · 2025-12-14 → 2026-12-16 · UTC
 <!-- stats:end -->
 
 <!-- snake:start -->
+![Frost Trail · GitHub contributions](assets/snake.svg)
 <!-- snake:end -->
 
 ## Open to collaborate · Colaboremos
