@@ -2,7 +2,7 @@
 
 ![Software Developer · Edge AI · IoT · Computer vision](assets/intro.gif)
 
-[DEV Community](https://dev.to/cristia_montoyavillegas_) · [LinkedIn](https://www.linkedin.com/in/cristian-manuel-villegas-montoya-3a9929448/) · [X](https://x.com/CristianMapq)
+[DEV Community](https://dev.to/cristia_montoyavillegas_) · [LinkedIn](https://www.linkedin.com/in/cristian-manuel-villegas-montoya-3a9929448/) · [X](https://x.com/CristianMapq) · [Bluesky](https://bsky.app/profile/cristian40.bsky.social)
 
 ## Hola, I'm Cristian!
 
@@ -105,4 +105,4 @@ I'm open to open-source contributions, technical workshops and developer ambassa
 
 ¿Trabajas con sensores, Flutter o visión por computadora? Me interesa colaborar en pruebas de campo y guías prácticas para la comunidad.
 
-Interested in testing a sensor integration or writing a tutorial together? [Connect on LinkedIn](https://www.linkedin.com/in/cristian-manuel-villegas-montoya-3a9929448/) · [Read my work](https://dev.to/cristia_montoyavillegas_) · [X](https://x.com/CristianMapq)
+Interested in testing a sensor integration or writing a tutorial together? [Connect on LinkedIn](https://www.linkedin.com/in/cristian-manuel-villegas-montoya-3a9929448/) · [Read my work](https://dev.to/cristia_montoyavillegas_) · [X](https://x.com/CristianMapq) · [Bluesky](https://bsky.app/profile/cristian40.bsky.social)
