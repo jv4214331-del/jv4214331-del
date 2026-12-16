@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canopy View · Telemetría</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1919;color:#f3faf4;font:16px system-ui;margin:0}main{width:min(94%,980px);margin:5vh auto}
+header,nav,footer,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #354745;padding-bottom:20px}strong{font-size:22px;letter-spacing:-1px}
+i{display:inline-block;background:#bafa76;border-radius:80% 0;width:21px;height:21px;margin-right:9px}
+button,label{display:inline-block;padding:10px 15px;border:1px solid #425651;border-radius:24px;color:inherit;background:none;cursor:pointer;font:inherit}
+button:hover,label:hover,label:focus-within{border-color:white}input[type=file]{position:absolute;width:1px;opacity:0}
+small,footer,p{color:#afc6c1}small{letter-spacing:1px}h1{font-weight:500;letter-spacing:-1px;font-size:clamp(26px,4vw,40px);margin:28px 0 4px}p{margin:0 0 22px}
+section button{flex:1;text-align:left;border-radius:16px;min-width:90px;padding:14px 10px;font-size:14px}
+b{display:block;font-size:clamp(20px,4vw,32px);font-weight:500;margin-top:8px}
+[aria-pressed=true]{background:#c3fa88;color:#102317}article{background:#132625;border-radius:20px;margin:16px 0;padding:16px}
+canvas{width:100%;height:250px;display:block}input[type=range]{width:100%;accent-color:#c3fa88}
+footer{font-size:14px}output{color:#c3fa88}#error{color:#ffb09c}
+</style>
+<main>
+<header><strong><i></i>Canopy View</strong><nav><button id="demo">Demo</button><label>Abrir JSON<input type="file" accept=".json" id="file"></label></nav></header>
+<h1 id="name"></h1><p id="info"></p><div role="alert" id="error"></div>
+<section aria-label="Variable"></section>
+<article><footer><small id="unit"></small><output id="stamp"></output></footer>
+<canvas aria-label="Serie temporal, usa el deslizador para consultar valores"></canvas>
+<input type="range" min="0" aria-label="Lectura seleccionada" id="cursor"></article>
+<footer><span id="gaps"></span><span>Procesamiento local · UTC</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), slider=$('#cursor'), canvas=$('canvas');
+const labels={ph:'pH',ec:'CE · mS/cm',temp:'Agua · °C'};
+let rows=[], key='ph';
+for(const field in labels){
+  const button=document.createElement('button');
+  button.id=field; button.append(labels[field],document.createElement('b'));
+  button.onclick=()=>{key=field;draw()};
+  $('section').append(button);
+}
+const clock=t=>new Date(t*1000).toISOString().slice(11,16);
+const date=t=>new Date(t*1000).toISOString().slice(0,10);
+function load(data,title){
+  if(!Array.isArray(data)||!data.length||data.length>50000||data.some((r,i)=>
+     !r||!Number.isInteger(r.time)||r.time<0||r.time>253402300799||
+     (i&&r.time<=data[i-1].time)||Object.keys(labels).some(k=>!Number.isFinite(r[k]))||
+     r.ph<0||r.ph>14||r.ec<0)) throw Error('Revisa el formato, los valores y el orden de las lecturas.');
+  rows=data; slider.max=rows.length-1; slider.value=slider.max;
+  $('#name').textContent=title; $('#error').textContent='';
+  $('#info').textContent=rows.length+' lecturas · '+date(rows[0].time)+' '+clock(rows[0].time)+' — '+date(rows.at(-1).time)+' '+clock(rows.at(-1).time);
+  $('#gaps').textContent='Pausas de más de 7.5 min: '+rows.filter((r,i)=>i&&r.time-rows[i-1].time>450).length;
+  draw();
+}
+function draw(){
+  const index=Number(slider.value), point=rows[index];
+  for(const k in labels){
+    $('#'+k).setAttribute('aria-pressed',k===key);
+    $('#'+k+' b').textContent=point[k].toFixed(2);
+  }
+  $('#unit').textContent=labels[key];
+  $('#stamp').textContent=date(point.time)+' · '+clock(point.time);
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio;
+  canvas.width=w*d;canvas.height=h*d;
+  const c=canvas.getContext('2d'); c.scale(d,d);c.font='12px monospace';
+  const values=rows.map(r=>r[key]),lo=Math.min(...values),hi=Math.max(...values);
+  const pad=Math.max((hi-lo)*.1,.05), min=lo-pad,max=hi+pad;
+  const x=r=>54+(w-68)*(r.time-rows[0].time)/(rows.at(-1).time-rows[0].time||1);
+  const y=r=>18+(h-40)*(max-r[key])/(max-min);
+  for(let i=0;i<=4;i++){
+    const py=18+(h-40)*i/4;
+    c.fillStyle='#304442';c.fillRect(54,py,w-68,1);
+    c.fillStyle='#afc6c1';c.fillText((max-(max-min)*i/4).toFixed(2),0,py+4);
+  }
+  c.beginPath();
+  rows.forEach((r,i)=>{
+    if(!i||r.time-rows[i-1].time>450)c.moveTo(x(r),y(r));
+    else c.lineTo(x(r),y(r));
+  });
+  c.lineWidth=2.5;c.strokeStyle='#c3fa88';c.stroke();
+  c.fillStyle='#c3fa88';
+  for(const r of rows)c.fillRect(x(r)-1,y(r)-1,2,2);
+  c.fillStyle='#ffffff88';c.fillRect(x(point),8,1,h-16);
+  c.fillStyle='white';c.beginPath();c.arc(x(point),y(point),5,0,Math.PI*2);c.fill();
+}
+$('#file').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{
+    if(f.size>5000000)throw Error('Máximo 5 MB');
+    load(JSON.parse(await f.text()),f.name);
+  }catch(err){$('#error').textContent='No se importó el archivo. '+(err instanceof SyntaxError?'JSON inválido':err.message)}
+  e.target.value='';
+};
+slider.oninput=draw;window.onresize=draw;
+$('#demo').onclick=()=>load([
+  {"time": 1797429600, "ph": 6.1, "ec": 1.72, "temp": 21.0},
+  {"time": 1797429900, "ph": 6.13, "ec": 1.72, "temp": 21.1},
+  {"time": 1797430200, "ph": 6.15, "ec": 1.72, "temp": 21.2},
+  {"time": 1797430500, "ph": 6.17, "ec": 1.71, "temp": 21.4},
+  {"time": 1797430800, "ph": 6.19, "ec": 1.71, "temp": 21.5},
+  {"time": 1797431100, "ph": 6.21, "ec": 1.7, "temp": 21.6},
+  {"time": 1797431400, "ph": 6.22, "ec": 1.69, "temp": 21.7},
+  {"time": 1797431700, "ph": 6.23, "ec": 1.68, "temp": 21.8},
+  {"time": 1797432000, "ph": 6.23, "ec": 1.66, "temp": 22.0},
+  {"time": 1797432300, "ph": 6.23, "ec": 1.65, "temp": 22.1},
+  {"time": 1797432600, "ph": 6.22, "ec": 1.64, "temp": 22.2},
+  {"time": 1797432900, "ph": 6.21, "ec": 1.62, "temp": 22.3},
+  {"time": 1797433200, "ph": 6.19, "ec": 1.61, "temp": 22.4},
+  {"time": 1797433500, "ph": 6.17, "ec": 1.59, "temp": 22.5},
+  {"time": 1797433800, "ph": 6.14, "ec": 1.58, "temp": 22.5},
+  {"time": 1797434100, "ph": 6.12, "ec": 1.56, "temp": 22.6},
+  {"time": 1797434400, "ph": 6.09, "ec": 1.55, "temp": 22.7},
+  {"time": 1797434700, "ph": 6.07, "ec": 1.54, "temp": 22.7},
+  {"time": 1797435000, "ph": 6.04, "ec": 1.52, "temp": 22.8},
+  {"time": 1797435300, "ph": 6.02, "ec": 1.51, "temp": 22.9},
+  {"time": 1797436800, "ph": 5.97, "ec": 1.48, "temp": 23.0},
+  {"time": 1797437100, "ph": 5.98, "ec": 1.48, "temp": 23.0},
+  {"time": 1797437400, "ph": 5.99, "ec": 1.48, "temp": 23.0},
+  {"time": 1797437700, "ph": 6.0, "ec": 1.48, "temp": 23.0},
+  {"time": 1797438000, "ph": 6.02, "ec": 1.49, "temp": 23.0},
+  {"time": 1797438300, "ph": 6.04, "ec": 1.49, "temp": 22.9},
+  {"time": 1797438600, "ph": 6.06, "ec": 1.5, "temp": 22.9},
+  {"time": 1797438900, "ph": 6.09, "ec": 1.51, "temp": 22.9},
+  {"time": 1797439200, "ph": 6.12, "ec": 1.52, "temp": 22.8},
+  {"time": 1797439500, "ph": 6.14, "ec": 1.53, "temp": 22.8},
+  {"time": 1797439800, "ph": 6.16, "ec": 1.55, "temp": 22.7},
+  {"time": 1797440100, "ph": 6.19, "ec": 1.56, "temp": 22.6},
+  {"time": 1797440400, "ph": 8.5, "ec": 1.57, "temp": 22.6},
+  {"time": 1797440700, "ph": 6.22, "ec": 1.59, "temp": 22.5},
+  {"time": 1797441000, "ph": 6.23, "ec": 1.6, "temp": 22.4},
+  {"time": 1797441300, "ph": 6.23, "ec": 1.62, "temp": 22.3},
+  {"time": 1797441600, "ph": 6.23, "ec": 1.63, "temp": 22.2},
+  {"time": 1797441900, "ph": 6.22, "ec": 1.65, "temp": 22.1},
+  {"time": 1797442200, "ph": 6.21, "ec": 1.66, "temp": 22.0},
+  {"time": 1797442500, "ph": 6.2, "ec": 1.67, "temp": 21.9},
+  {"time": 1797442800, "ph": 6.18, "ec": 1.69, "temp": 21.8},
+  {"time": 1797443100, "ph": 6.15, "ec": 1.69, "temp": 21.6},
+  {"time": 1797443400, "ph": 6.13, "ec": 1.7, "temp": 21.5},
+  {"time": 1797443700, "ph": 6.1, "ec": 1.71, "temp": 21.4},
+  {"time": 1797444000, "ph": 6.08, "ec": 1.72, "temp": 21.3},
+  {"time": 1797444300, "ph": 6.05, "ec": 1.72, "temp": 21.2},
+  {"time": 1797444600, "ph": 6.03, "ec": 1.72, "temp": 21.0},
+  {"time": 1797444900, "ph": 6.01, "ec": 1.72, "temp": 20.9},
+  {"time": 1797445200, "ph": 5.99, "ec": 1.72, "temp": 20.8},
+  {"time": 1797445500, "ph": 5.98, "ec": 1.71, "temp": 20.7},
+  {"time": 1797445800, "ph": 5.97, "ec": 1.71, "temp": 20.5},
+  {"time": 1797446100, "ph": 5.97, "ec": 1.7, "temp": 20.4},
+  {"time": 1797446400, "ph": 5.97, "ec": 1.69, "temp": 20.3},
+  {"time": 1797446700, "ph": 5.98, "ec": 1.68, "temp": 20.2},
+  {"time": 1797447000, "ph": 5.99, "ec": 1.67, "temp": 20.1},
+  {"time": 1797447300, "ph": 6.01, "ec": 1.66, "temp": 20.0},
+  {"time": 1797447600, "ph": 6.03, "ec": 1.64, "temp": 19.9},
+  {"time": 1797447900, "ph": 6.05, "ec": 1.63, "temp": 19.8},
+  {"time": 1797448200, "ph": 6.08, "ec": 1.61, "temp": 19.7},
+  {"time": 1797448500, "ph": 6.1, "ec": 1.6, "temp": 19.6},
+  {"time": 1797448800, "ph": 6.13, "ec": 1.58, "temp": 19.5},
+  {"time": 1797449100, "ph": 6.15, "ec": 1.57, "temp": 19.4},
+  {"time": 1797449400, "ph": 6.18, "ec": 1.55, "temp": 19.3},
+  {"time": 1797449700, "ph": 6.2, "ec": 1.54, "temp": 19.3},
+  {"time": 1797450000, "ph": 6.21, "ec": 1.53, "temp": 19.2},
+  {"time": 1797450300, "ph": 6.22, "ec": 1.52, "temp": 19.2},
+  {"time": 1797450600, "ph": 6.23, "ec": 1.51, "temp": 19.1},
+  {"time": 1797450900, "ph": 6.23, "ec": 1.5, "temp": 19.1}
+]
+,'Invernadero · Demo simulada');
+$('#demo').click();
+</script></html>

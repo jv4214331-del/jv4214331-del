@@ -33,6 +33,16 @@ Escribo sobre Python, IoT y herramientas en la nube. Me interesa colaborar en pr
 | **Hidroponia Pro** · A REST API that stores a reading and returns the latest values to a Flutter app. | **FocusFlow AI** · Camera diagnostics and lighting correction for SmartSpectra. Selected modules, not the full app. |
 | `Node.js` `Express` · [Explore API](https://github.com/jv4214331-del/hidroponia-backend/blob/main/server.js#L91) | `JavaScript` · [Explore LightAssist](https://github.com/jv4214331-del/focusflow-ai/blob/main/lighting.js#L23) |
 
+### [Greenhouse Labs](https://github.com/jv4214331-del/jv4214331-del/tree/main/labs) · Offline IoT demos
+
+Three local prototypes using simulated greenhouse readings. [Run the demo](https://github.com/jv4214331-del/jv4214331-del/tree/main/labs#recorrido-reproducible)
+
+| Project | What it does | Stack |
+|---|---|---|
+| [Edge Vault](https://github.com/jv4214331-del/jv4214331-del/tree/main/labs/edge-vault) | Stores sensor batches without duplicating retries | Node.js · SQLite |
+| [Pulse Check](https://github.com/jv4214331-del/jv4214331-del/tree/main/labs/pulse-check) | Flags gaps and unusual readings with rolling medians | Python |
+| [Canopy View](https://github.com/jv4214331-del/jv4214331-del/tree/main/labs/canopy-view) | Explores pH, conductivity and temperature offline | JavaScript · Canvas |
+
 ## Toolkit · Tecnologías
 
 **Web & mobile** · HTML5 · CSS3 · JavaScript · Flutter  
