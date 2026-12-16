@@ -84,15 +84,15 @@ Three local prototypes using simulated greenhouse readings. [Run the demo](https
 <!-- projects:start -->
 ![Source bytes by language](assets/languages.svg)
 
-**JavaScript** 97.6% · **PowerShell** 2.4%
+**JavaScript** 97.7% · **PowerShell** 2.3%
 
 Source bytes by file extension · Two featured projects, not a skill rating.
 
 ### Recent commits · Cambios recientes
 
+- 2026-12-16 · [focusflow-ai · `c64d9bf`](https://github.com/jv4214331-del/focusflow-ai/commit/c64d9bf54b091b9d059b9e73bf793480bbe2faa4)
+- 2026-12-16 · [hidroponia-backend · `e82b233`](https://github.com/jv4214331-del/hidroponia-backend/commit/e82b233e86db352e07540048fc7007a027fac37f)
 - 2026-11-23 · [focusflow-ai · `f229657`](https://github.com/jv4214331-del/focusflow-ai/commit/f2296577455c832560f35125c5ae131b19b9e3ff)
-- 2026-08-24 · [hidroponia-backend · `cfdcf7e`](https://github.com/jv4214331-del/hidroponia-backend/commit/cfdcf7e0ed5f0ac253cd91df53ced496bc9b288c)
-- 2026-08-24 · [hidroponia-backend · `24e451c`](https://github.com/jv4214331-del/hidroponia-backend/commit/24e451cb4c6b8f430e068adf94380600b19b4bf4)
 <!-- projects:end -->
 
 ## GitHub · Actividad
@@ -100,7 +100,7 @@ Source bytes by file extension · Two featured projects, not a skill rating.
 <!-- stats:start -->
 Public repos | Contributions | Active days | Current streak | Best streak
 :---:|:---:|:---:|:---:|:---:
-**6** | **28** | **4** | **1 d** | **2 d**
+**6** | **36** | **4** | **1 d** | **2 d**
 
 GitHub calendar · 2025-12-14 → 2026-12-16 · UTC
 <!-- stats:end -->
