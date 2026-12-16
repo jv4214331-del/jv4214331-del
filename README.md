@@ -31,7 +31,7 @@ Escribo sobre Python, IoT y herramientas en la nube. Me interesa colaborar en pr
 | [![Hidroponia Pro: server.js](assets/server.png)](https://github.com/jv4214331-del/hidroponia-backend) | [![FocusFlow AI: lighting.js](assets/lighting.png)](https://github.com/jv4214331-del/focusflow-ai) |
 | --- | --- |
 | **Hidroponia Pro** · A REST API that stores a reading and returns the latest values to a Flutter app. | **FocusFlow AI** · Camera diagnostics and lighting correction for SmartSpectra. Selected modules, not the full app. |
-| `Node.js` `Express` · [Explore API](https://github.com/jv4214331-del/hidroponia-backend/blob/main/server.js#L91) | `JavaScript` · [Explore LightAssist](https://github.com/jv4214331-del/focusflow-ai/blob/main/lighting.js#L23) |
+| `Node.js` `Express` · [Explore API](https://github.com/jv4214331-del/hidroponia-backend/blob/main/server.js) | `JavaScript` · [Explore LightAssist](https://github.com/jv4214331-del/focusflow-ai/blob/main/lighting.js#L23) |
 
 ### [Greenhouse Labs](https://github.com/jv4214331-del/jv4214331-del/tree/main/labs) · Offline IoT demos
 
