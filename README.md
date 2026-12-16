@@ -40,8 +40,8 @@ Three local prototypes using simulated greenhouse readings. [Run the demo](https
 | Project | What it does | Stack |
 |---|---|---|
 | [Edge Vault](https://github.com/jv4214331-del/edge-vault) | Stores sensor batches without duplicating retries | Node.js · SQLite |
-| [Pulse Check](https://github.com/jv4214331-del/jv4214331-del/tree/main/labs/pulse-check) | Flags gaps and unusual readings with rolling medians | Python |
-| [Canopy View](https://github.com/jv4214331-del/jv4214331-del/tree/main/labs/canopy-view) | Explores pH, conductivity and temperature offline | JavaScript · Canvas |
+| [Pulse Check](https://github.com/jv4214331-del/pulse-check) | Flags gaps and unusual readings with rolling medians | Python |
+| [Canopy View](https://github.com/jv4214331-del/canopy-view) | Explores pH, conductivity and temperature offline | JavaScript · Canvas |
 
 ## Toolkit · Tecnologías
 
