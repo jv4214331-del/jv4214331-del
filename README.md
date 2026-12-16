@@ -1,4 +1,4 @@
-## Hi there 👋
+## Software Developer | AI & IoT | Full Stack Development | Smart Agriculture | Open Source
 
 <!--
 **jv4214331-del/jv4214331-del** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
