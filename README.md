@@ -2,7 +2,7 @@
 
 ![Software Developer · Edge AI · IoT · Computer vision](assets/intro.gif)
 
-[Hidroponia Pro](https://hidroponia-pro.web.app/) · [DEV Community](https://dev.to/cristia_montoyavillegas_) · [LinkedIn](https://www.linkedin.com/in/cristian-manuel-villegas-montoya-3a9929448/) · [X](https://x.com/CristianMapq)
+[DEV Community](https://dev.to/cristia_montoyavillegas_) · [LinkedIn](https://www.linkedin.com/in/cristian-manuel-villegas-montoya-3a9929448/) · [X](https://x.com/CristianMapq)
 
 ## Hola, I'm Cristian!
 
