@@ -102,7 +102,7 @@ Public repos | Contributions | Active days | Current streak | Best streak
 :---:|:---:|:---:|:---:|:---:
 **6** | **36** | **4** | **0 d** | **2 d**
 
-GitHub calendar · 2025-12-28 → 2026-12-30 · UTC
+GitHub calendar · 2025-12-28 → 2026-12-31 · UTC
 <!-- stats:end -->
 
 <!-- snake:start -->
